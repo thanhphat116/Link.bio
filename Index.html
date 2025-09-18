@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Link Bio — Interactive</title>
+<style>
+  :root{
+    --bg:#0f1230;
+    --card:#0b0b14;
+    --btn-inner:#080812;
+    --text:#e8eefc;
+    --accent1:#f5e34a;
+    --accent2:#5fe6ff;
+    --radius:44px;
+    --gap:18px;
+  }
+
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(1200px 600px at 70% 20%, rgba(95,230,255,0.06), transparent 8%),
+                linear-gradient(180deg,#17132a 0%, #0f1230 100%);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:28px 16px 48px;
+  }
+
+  .container{
+    width:100%;
+    max-width:520px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  /* header */
+  .header{
+    text-align:center;
+    margin-bottom:22px;
+    width:100%;
+  }
+  .avatar{
+    width:88px;height:88px;border-radius:50%;
+    background:linear-gradient(180deg,#0f4 0%, #38f 100%);
+    display:inline-grid;place-items:center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+    border:6px solid rgba(255,255,255,0.03);
+    margin-bottom:10px;
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+  h1{font-size:18px;margin:0 0 8px;font-weight:600;letter-spacing:0.6px}
+  .sub{font-size:13px;color:rgba(255,255,255,0.7)}
+
+  /* list */
+  .links{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:var(--gap);
+    padding-bottom:30px;
+  }
+
+  /* fancy button with gradient border */
+  .btn{
+    --bd: 4px; /* border thickness */
+    position:relative;
+    display:block;
+    width:100%;
+    padding:18px 22px;
+    text-align:center;
+    border-radius:var(--radius);
+    cursor:pointer;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.15));
+    color:var(--text);
+    font-weight:700;
+    letter-spacing:1px;
+    font-size:16px;
+    text-transform:uppercase;
+    user-select:none;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+    border: none;
+    box-shadow: 0 8px 24px rgba(2,6,23,0.45), inset 0 1px 0 rgba(255,255,255,0.02);
+    transition: transform 160ms cubic-bezier(.2,.9,.3,1), box-shadow 160ms;
+    overflow:hidden;
+  }
+
+  /* gradient border using pseudo element */
+  .btn::before{
+    content:"";
+    position:absolute;
+    inset:calc(-1*var(--bd));
+    border-radius:calc(var(--radius) + var(--bd));
+    padding:var(--bd);
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    -webkit-mask: linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index:0;
+    opacity:0.95;
+    transition:opacity 180ms;
+  }
+
+  .btn > span{position:relative; z-index:2; display:inline-block;}
+
+  /* active/pressed style (nổi lên) */
+  .btn.active{
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 18px 40px rgba(95,230,255,0.12), 0 6px 16px rgba(3,6,20,0.6);
+  }
+
+  .btn.pulse::after{
+    content:"";
+    position:absolute;
+    left:50%; top:50%;
+    width:20px; height:20px;
+    background: radial-gradient(circle at center, rgba(95,230,255,0.6), rgba(95,230,255,0.15) 40%, transparent 60%);
+    border-radius:50%;
+    transform:translate(-50%,-50%) scale(0.2);
+    z-index:1;
+    animation: pulse 520ms ease-out forwards;
+    pointer-events:none;
+  }
+
+  @keyframes pulse{
+    to{ transform: translate(-50%,-50%) scale(8); opacity:0; }
+  }
+
+  /* small ripple on click (for desktop) */
+  .ripple{
+    position:absolute;
+    border-radius:50%;
+    transform: translate(-50%,-50%) scale(0);
+    opacity:0.8;
+    pointer-events:none;
+    z-index:1;
+    animation: ripple 520ms ease-out forwards;
+  }
+  @keyframes ripple{
+    to{ transform: translate(-50%,-50%) scale(12); opacity:0; }
+  }
+
+  /* smaller screen tweaks */
+  @media (max-width:420px){
+    .btn{ padding:16px 18px; font-size:15px; }
+    :root{ --radius:36px; --gap:14px; }
+  }
+
+  /* footer */
+  .brand{
+    margin-top:20px;
+    display:flex;gap:10px;align-items:center;opacity:0.95;
+    color:rgba(255,255,255,0.9);
+    font-weight:700;
+  }
+  .brand .tag{background:rgba(255,255,255,0.06);padding:8px;border-radius:10px}
+
+</style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header class="header" aria-labelledby="profile-name">
+      <div class="avatar" aria-hidden="true">
+        <!-- replace src with your avatar -->
+        <img src="https://i.pravatar.cc/300?img=12" alt="Avatar">
+      </div>
+      <h1 id="profile-name">Văn Khánh</h1>
+      <div class="sub">Zalo • VPS • Proxy • Tools</div>
+    </header>
+
+    <nav class="links" aria-label="links">
+      <!-- Example buttons, change hrefs or data-action as needed -->
+      <button class="btn" data-href="#nguyen-chat" type="button"><span>Mã nguồn chất lượng</span></button>
+      <button class="btn" data-href="#vpn" type="button"><span>VPN quốc tế</span></button>
+      <button class="btn" data-href="#vps" type="button"><span>VPS - Hosting</span></button>
+      <button class="btn" data-href="#domain" type="button"><span>Mua tên miền</span></button>
+      <button class="btn" data-href="#proxy" type="button"><span>Mua Proxy</span></button>
+      <button class="btn" data-href="#youtube" type="button"><span>Mua YouTube Premium ...</span></button>
+      <button class="btn" data-href="#bankapi" type="button"><span>Thuê API bank</span></button>
+      <button class="btn" data-href="#buff" type="button"><span>Buff tương tác MXH</span></button>
+      <button class="btn" data-href="#web" type="button"><span>Tạo web - logo</span></button>
+      <button class="btn" data-href="#icloud" type="button"><span>Thuê iCloud tải app/game</span></button>
+      <button class="btn" data-href="#card" type="button"><span>Đổi thẻ cào - thẻ game</span></button>
+      <button class="btn" data-href="#cron" type="button"><span>Thuê cron</span></button>
+    </nav>
+
+    <div class="brand" aria-hidden="true">
+      <div class="tag">Lnk.Bio</div>
+      <div style="opacity:.7">— Made with ❤️</div>
+    </div>
+  </div>
+
+<script>
+  // JS: touch/pointer feedback: adds active + pulse classes, ripple effect for pointer
+  (function(){
+    const buttons = document.querySelectorAll('.btn');
+
+    function onPointerDown(e){
+      // only left button or touch
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      const btn = e.currentTarget;
+      btn.classList.add('active','pulse');
+
+      // ripple (for mouse/touch): create element at event coords
+      const rect = btn.getBoundingClientRect();
+      const x = (e.clientX || (e.touches && e.touches[0].clientX)) - rect.left;
+      const y = (e.clientY || (e.touches && e.touches[0].clientY)) - rect.top;
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      ripple.style.left = x + 'px';
+      ripple.style.top = y + 'px';
+      ripple.style.width = ripple.style.height = Math.max(rect.width, rect.height) * 0.2 + 'px';
+      btn.appendChild(ripple);
+      ripple.addEventListener('animationend', ()=> ripple.remove());
+
+      // remove pulse after animation finishes
+      setTimeout(()=> btn.classList.remove('pulse'), 550);
+    }
+
+    function onPointerUp(e){
+      const btn = e.currentTarget;
+      // small delay to let "pop" be noticed
+      setTimeout(()=> btn.classList.remove('active'), 160);
+    }
+
+    function onClick(e){
+      // default behaviour: follow data-href (you can change to real links)
+      const href = e.currentTarget.getAttribute('data-href');
+      if(!href) return;
+      // for demo: smooth scroll or navigate
+      if (href.startsWith('#')){
+        const target = document.querySelector(href);
+        if(target) target.scrollIntoView({behavior:'smooth'});
+      } else {
+        window.location.href = href;
+      }
+    }
+
+    buttons.forEach(btn=>{
+      btn.addEventListener('pointerdown', onPointerDown);
+      btn.addEventListener('pointerup', onPointerUp);
+      btn.addEventListener('pointerleave', onPointerUp);
+      btn.addEventListener('click', onClick);
+      // accessibility: keyboard press
+      btn.addEventListener('keydown', (ev)=>{
+        if(ev.key === 'Enter' || ev.key === ' '){
+          ev.preventDefault();
+          btn.classList.add('active','pulse');
+          setTimeout(()=> btn.classList.remove('active'), 220);
+          setTimeout(()=> btn.classList.remove('pulse'), 520);
+          btn.click();
+        }
+      });
+    });
+
+    // prevent double-tap zoom on iOS mobile
+    let lastTouchEnd = 0;
+    document.addEventListener('touchend', function (event) {
+      const now = (new Date()).getTime();
+      if (now - lastTouchEnd <= 300) {
+        event.preventDefault();
+      }
+      lastTouchEnd = now;
+    }, false);
+  })();
+</script>
+</body>
+        </html>
